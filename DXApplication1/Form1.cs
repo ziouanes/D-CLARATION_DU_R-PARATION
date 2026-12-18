@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using System.Data.SqlClient;
+using System.Configuration;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using Microsoft.Win32;
@@ -68,7 +69,7 @@ namespace DXApplication1
         private void select_new_Data()
         {
             try { 
-            using (SqlConnection sql_con = new SqlConnection(@"server =192.168.100.92;database = simpleDatabase ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;"))
+            using (SqlConnection sql_con = new SqlConnection(ConfigurationManager.ConnectionStrings["SimpleDatabaseDb"].ConnectionString))
 
             {
                 if (sql_con.State == ConnectionState.Closed)
@@ -97,7 +98,7 @@ namespace DXApplication1
             {
 
             
-            using (SqlConnection sql_con = new SqlConnection(@"server =192.168.100.92;database = simpleDatabase ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;"))
+            using (SqlConnection sql_con = new SqlConnection(ConfigurationManager.ConnectionStrings["SimpleDatabaseDb"].ConnectionString))
 
             {
 
