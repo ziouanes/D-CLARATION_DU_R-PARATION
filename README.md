@@ -56,7 +56,7 @@ DÉCLARATION_DU_RÉPARATION/       # XPO-based WCF Data Service scaffold
 ### Build and run
 
 1. Open `DÉCLARATION_DU_RÉPARATION.sln` in Visual Studio.
-2. Set the SQL Server connection string in `DXApplication1/Program.cs` to your own server and credentials.
+2. In `DXApplication1`, copy `DXApplication1/connectionStrings.example.config` to `DXApplication1/connectionStrings.config` and put your own SQL Server server, database and credentials in it. `connectionStrings.config` is ignored by git, so the password stays on your machine.
 3. Run the triggers from `DXApplication1/Resources/vidange.sql` and `VIDANGE2.sql` on your database.
 4. Set `DXApplication1` as the startup project, then build and run.
 

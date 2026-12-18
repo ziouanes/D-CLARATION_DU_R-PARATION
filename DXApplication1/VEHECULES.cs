@@ -13,6 +13,7 @@ using System.IO;
 using DevExpress.XtraLayout.Helpers;
 using DevExpress.XtraLayout;
 using System.Data.SqlClient;
+using System.Configuration;
 using Dapper;
 
 namespace DXApplication1
@@ -44,7 +45,7 @@ namespace DXApplication1
             try
             {
 
-                using (SqlConnection sql_con = new SqlConnection(@"server =192.168.100.92;database = simpleDatabase ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;"))
+                using (SqlConnection sql_con = new SqlConnection(ConfigurationManager.ConnectionStrings["SimpleDatabaseDb"].ConnectionString))
 
                 {
                     if (sql_con.State == ConnectionState.Closed)

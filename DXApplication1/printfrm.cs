@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using System.Data.SqlClient;
+using System.Configuration;
 
 namespace DXApplication1
 {
@@ -25,7 +26,7 @@ namespace DXApplication1
 
             foreach (DevExpress.XtraReports.Parameters.Parameter p in report.Parameters)
                 p.Visible = false;
-            using (SqlConnection sql_con = new SqlConnection(@"server =192.168.100.92;database = simpleDatabase ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;"))
+            using (SqlConnection sql_con = new SqlConnection(ConfigurationManager.ConnectionStrings["SimpleDatabaseDb"].ConnectionString))
 
             {
                 if (sql_con.State == ConnectionState.Closed)
